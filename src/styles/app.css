@@ -1,0 +1,187 @@
+@import 'tailwindcss';
+
+/* Dark mode berbasis class (.dark), bukan prefers-color-scheme, supaya toggle bekerja. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================================
+   Design tokens — "Signal & Schema" (identitas Bahrin)
+   Light = base (:root), Dark = .dark. Warna dinamai bermakna, bukan generik.
+   ========================================================================= */
+:root {
+  --background: #f5f7fc; /* cool near-white, bukan cream */
+  --foreground: #0a0e17; /* deep navy-ink */
+  --surface: #ffffff;
+  --surface-2: #eef2f9;
+  --muted: #55647f; /* teks sekunder, kontras AA di atas background terang */
+  --border: #dbe2ee;
+  --hairline: rgba(10, 14, 23, 0.08); /* garis skema/grid */
+
+  --signal: #2563eb; /* biru elektrik — koneksi / link / aksi utama */
+  --signal-contrast: #ffffff;
+  --flux: #0d9488; /* teal — aliran data / sukses */
+  --ember: #ea580c; /* coral hangat — aksen langka */
+
+  --ring: var(--signal);
+}
+
+.dark {
+  --background: #0a0e17;
+  --foreground: #e7edf7;
+  --surface: #0f1524;
+  --surface-2: #131b2e;
+  --muted: #93a1b8;
+  --border: #1e2a42;
+  --hairline: rgba(120, 150, 200, 0.14);
+
+  --signal: #4c8dff;
+  --signal-contrast: #05070d;
+  --flux: #2dd4a7;
+  --ember: #ff7a45;
+
+  --ring: var(--signal);
+}
+
+/* Petakan token ke utilities Tailwind (inline = tetap pakai var, jadi reaktif ke .dark) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-hairline: var(--hairline);
+  --color-signal: var(--signal);
+  --color-signal-contrast: var(--signal-contrast);
+  --color-flux: var(--flux);
+  --color-ember: var(--ember);
+  --color-ring: var(--ring);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
+
+/* ============================= Base ============================= */
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* offset sticky navbar untuk anchor scroll */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--signal) 28%, transparent);
+  color: var(--foreground);
+}
+
+/* Focus terlihat jelas — aksesibilitas keyboard (PRD 6) */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Scrollbar halus */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted) 40%, transparent);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--muted) 65%, transparent);
+  background-clip: content-box;
+}
+
+/* ============================= Motion utilities ============================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes pulse-node {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes grid-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 40px 40px;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Motif signature: grid skema */
+.schema-grid {
+  background-image:
+    linear-gradient(to right, var(--hairline) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hairline) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ============================= Reduced motion (PRD 3.4 / 6) ============================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

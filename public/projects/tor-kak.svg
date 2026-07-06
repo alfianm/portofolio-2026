@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <rect width="1600" height="1000" fill="#0b1020"/>
+  <rect width="1600" height="70" fill="#0f1524"/>
+  <circle cx="40" cy="35" r="8" fill="#ff5f56"/><circle cx="70" cy="35" r="8" fill="#ffbd2e"/><circle cx="100" cy="35" r="8" fill="#27c93f"/>
+  <text x="150" y="42" font-family="monospace" font-size="22" fill="#55647f">tor-kak — dokumen pengadaan</text>
+  <rect x="0" y="70" width="240" height="930" fill="#0d1322"/>
+  <text x="32" y="130" font-family="monospace" font-size="24" fill="#2dd4a7" font-weight="700">▦ TOR/KAK</text>
+  <g font-family="sans-serif" font-size="20" fill="#93a1b8">
+    <rect x="24" y="170" width="192" height="44" rx="8" fill="#2dd4a7" opacity="0.15"/>
+    <text x="44" y="198" fill="#2dd4a7">Dokumen</text>
+    <text x="44" y="256">Review</text><text x="44" y="308">Approval</text><text x="44" y="360">Arsip</text>
+  </g>
+  <text x="288" y="140" font-family="sans-serif" font-size="34" fill="#e7edf7" font-weight="700">Editor TOR/KAK Pengadaan</text>
+
+  <!-- document editor -->
+  <rect x="288" y="180" width="820" height="740" rx="14" fill="#0f1524" stroke="#1e2a42"/>
+  <rect x="288" y="180" width="820" height="56" rx="14" fill="#0d1322"/>
+  <text x="312" y="216" font-family="monospace" font-size="16" fill="#55647f">TOR-2025-0421 · Pengadaan Spare Part Turbin</text>
+  <g fill="#1e2a42">
+    <rect x="336" y="284" width="724" height="16" rx="6"/>
+    <rect x="336" y="320" width="640" height="16" rx="6"/>
+    <rect x="336" y="356" width="700" height="16" rx="6"/>
+  </g>
+  <text x="336" y="430" font-family="sans-serif" font-size="20" font-weight="700" fill="#e7edf7">1. Latar Belakang</text>
+  <g fill="#233149"><rect x="336" y="452" width="724" height="14" rx="6"/><rect x="336" y="482" width="690" height="14" rx="6"/><rect x="336" y="512" width="600" height="14" rx="6"/></g>
+  <text x="336" y="580" font-family="sans-serif" font-size="20" font-weight="700" fill="#e7edf7">2. Ruang Lingkup</text>
+  <g fill="#233149"><rect x="336" y="602" width="724" height="14" rx="6"/><rect x="336" y="632" width="710" height="14" rx="6"/><rect x="336" y="662" width="540" height="14" rx="6"/></g>
+  <!-- signature -->
+  <rect x="336" y="720" width="300" height="150" rx="10" fill="#0d1322" stroke="#1e2a42"/>
+  <text x="356" y="752" font-family="monospace" font-size="14" fill="#55647f">tanda tangan digital</text>
+  <path d="M366 830 q30 -50 60 0 t60 -10" fill="none" stroke="#2dd4a7" stroke-width="3"/>
+  <text x="356" y="858" font-family="monospace" font-size="13" fill="#2dd4a7">✔ terverifikasi</text>
+
+  <!-- export panel -->
+  <rect x="1140" y="180" width="412" height="740" rx="14" fill="#0f1524" stroke="#1e2a42"/>
+  <text x="1164" y="224" font-family="monospace" font-size="16" fill="#55647f">ekspor</text>
+  <rect x="1164" y="248" width="364" height="70" rx="10" fill="#ff7a45" opacity="0.12"/>
+  <text x="1188" y="291" font-family="sans-serif" font-size="20" font-weight="600" fill="#ff7a45">⭳ Export PDF</text>
+  <rect x="1164" y="336" width="364" height="70" rx="10" fill="#4c8dff" opacity="0.12"/>
+  <text x="1188" y="379" font-family="sans-serif" font-size="20" font-weight="600" fill="#4c8dff">⭳ Export DOCX</text>
+
+  <text x="1164" y="470" font-family="monospace" font-size="16" fill="#55647f">approval</text>
+  <g font-family="sans-serif" font-size="16">
+    <rect x="1164" y="492" width="364" height="64" rx="10" fill="#0d1322"/><circle cx="1196" cy="524" r="8" fill="#2dd4a7"/><text x="1220" y="530" fill="#93a1b8">Pembuat · selesai</text>
+    <rect x="1164" y="568" width="364" height="64" rx="10" fill="#0d1322"/><circle cx="1196" cy="600" r="8" fill="#2dd4a7"/><text x="1220" y="606" fill="#93a1b8">Reviewer · selesai</text>
+    <rect x="1164" y="644" width="364" height="64" rx="10" fill="#0d1322"/><circle cx="1196" cy="676" r="8" fill="#ffbd2e"/><text x="1220" y="682" fill="#93a1b8">Manager · menunggu</text>
+    <rect x="1164" y="720" width="364" height="64" rx="10" fill="#0d1322"/><circle cx="1196" cy="752" r="8" fill="#55647f"/><text x="1220" y="758" fill="#55647f">Direksi · antre</text>
+  </g>
+</svg>

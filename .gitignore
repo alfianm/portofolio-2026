@@ -1,0 +1,14 @@
+node_modules
+.output
+.nitro
+.vinxi
+.tanstack
+dist
+.vite
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+src/routeTree.gen.ts
